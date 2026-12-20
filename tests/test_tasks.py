@@ -2,14 +2,14 @@ from __future__ import annotations
 
 from unittest.mock import MagicMock
 
-import pytest
+from invoke.context import Context
 
 
 class TestK8sLoadImages:
     def test_k8s_load_images_is_noop(self):
         from tasks import k8s_load_images
 
-        mock_context = MagicMock()
+        mock_context = MagicMock(spec=Context)
 
         k8s_load_images(mock_context)
 
@@ -18,7 +18,7 @@ class TestK8sLoadImages:
     def test_k8s_load_images_prints_explanation(self, capsys):
         from tasks import k8s_load_images
 
-        mock_context = MagicMock()
+        mock_context = MagicMock(spec=Context)
 
         k8s_load_images(mock_context)
 
@@ -48,7 +48,7 @@ class TestK8sLoadImages:
     def test_k8s_load_images_does_not_run_docker_save_commands(self):
         from tasks import k8s_load_images
 
-        mock_context = MagicMock()
+        mock_context = MagicMock(spec=Context)
 
         k8s_load_images(mock_context)
 

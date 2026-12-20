@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
+from invoke.context import Context
 
 
 class TestScannerOutputValidation:
@@ -46,11 +47,11 @@ class TestScannerOutputValidation:
 class TestBanditScanner:
     """Test Bandit security scanner task."""
 
-    @patch("tasks.c")
-    def test_bandit_success_with_valid_json(self, mock_c):
+    def test_bandit_success_with_valid_json(self):
         """Bandit task succeeds when output contains valid JSON with metrics."""
         from tasks import scan_bandit
 
+        mock_c = MagicMock(spec=Context)
         with tempfile.TemporaryDirectory() as tmpdir:
             tmpdir_path = Path(tmpdir)
             output_file = tmpdir_path / "bandit.json"
@@ -65,22 +66,22 @@ class TestBanditScanner:
                     scan_bandit(mock_c)
                     assert output_file.exists()
 
-    @patch("tasks.c")
-    def test_bandit_fails_when_output_file_missing(self, mock_c):
+    def test_bandit_fails_when_output_file_missing(self):
         """Bandit task fails if output file not created."""
         from tasks import scan_bandit
 
+        mock_c = MagicMock(spec=Context)
         with tempfile.TemporaryDirectory() as tmpdir:
             tmpdir_path = Path(tmpdir)
             with patch("tasks.SCAN_DIR", tmpdir_path):
                 with pytest.raises(RuntimeError, match="failed to create output file"):
                     scan_bandit(mock_c)
 
-    @patch("tasks.c")
-    def test_bandit_fails_on_empty_output(self, mock_c):
+    def test_bandit_fails_on_empty_output(self):
         """Bandit task fails if output is empty."""
         from tasks import scan_bandit
 
+        mock_c = MagicMock(spec=Context)
         with tempfile.TemporaryDirectory() as tmpdir:
             tmpdir_path = Path(tmpdir)
             output_file = tmpdir_path / "bandit.json"
@@ -90,11 +91,11 @@ class TestBanditScanner:
                 with pytest.raises(RuntimeError, match="empty output"):
                     scan_bandit(mock_c)
 
-    @patch("tasks.c")
-    def test_bandit_fails_on_invalid_json(self, mock_c):
+    def test_bandit_fails_on_invalid_json(self):
         """Bandit task fails if output is not valid JSON."""
         from tasks import scan_bandit
 
+        mock_c = MagicMock(spec=Context)
         with tempfile.TemporaryDirectory() as tmpdir:
             tmpdir_path = Path(tmpdir)
             output_file = tmpdir_path / "bandit.json"
@@ -109,11 +110,11 @@ class TestBanditScanner:
 class TestTruffleHogScanner:
     """Test TruffleHog secret detection scanner task."""
 
-    @patch("tasks.c")
-    def test_trufflehog_success_with_valid_output(self, mock_c):
+    def test_trufflehog_success_with_valid_output(self):
         """TruffleHog task succeeds when output contains expected marker."""
         from tasks import scan_trufflehog
 
+        mock_c = MagicMock(spec=Context)
         with tempfile.TemporaryDirectory() as tmpdir:
             tmpdir_path = Path(tmpdir)
             output_file = tmpdir_path / "trufflehog.json"
@@ -124,22 +125,22 @@ class TestTruffleHogScanner:
                     scan_trufflehog(mock_c)
                     assert output_file.exists()
 
-    @patch("tasks.c")
-    def test_trufflehog_fails_when_output_file_missing(self, mock_c):
+    def test_trufflehog_fails_when_output_file_missing(self):
         """TruffleHog task fails if output file not created."""
         from tasks import scan_trufflehog
 
+        mock_c = MagicMock(spec=Context)
         with tempfile.TemporaryDirectory() as tmpdir:
             tmpdir_path = Path(tmpdir)
             with patch("tasks.SCAN_DIR", tmpdir_path):
                 with pytest.raises(RuntimeError, match="failed to create output file"):
                     scan_trufflehog(mock_c)
 
-    @patch("tasks.c")
-    def test_trufflehog_fails_on_empty_output(self, mock_c):
+    def test_trufflehog_fails_on_empty_output(self):
         """TruffleHog task fails if output is empty."""
         from tasks import scan_trufflehog
 
+        mock_c = MagicMock(spec=Context)
         with tempfile.TemporaryDirectory() as tmpdir:
             tmpdir_path = Path(tmpdir)
             output_file = tmpdir_path / "trufflehog.json"
@@ -153,11 +154,11 @@ class TestTruffleHogScanner:
 class TestCheckovScanner:
     """Test Checkov IaC validation scanner task."""
 
-    @patch("tasks.c")
-    def test_checkov_success_with_valid_json(self, mock_c):
+    def test_checkov_success_with_valid_json(self):
         """Checkov task succeeds when output contains valid JSON with summary."""
         from tasks import scan_checkov
 
+        mock_c = MagicMock(spec=Context)
         with tempfile.TemporaryDirectory() as tmpdir:
             tmpdir_path = Path(tmpdir)
             output_file = tmpdir_path / "checkov.json"
@@ -176,22 +177,22 @@ class TestCheckovScanner:
                     scan_checkov(mock_c)
                     assert output_file.exists()
 
-    @patch("tasks.c")
-    def test_checkov_fails_when_output_file_missing(self, mock_c):
+    def test_checkov_fails_when_output_file_missing(self):
         """Checkov task fails if output file not created."""
         from tasks import scan_checkov
 
+        mock_c = MagicMock(spec=Context)
         with tempfile.TemporaryDirectory() as tmpdir:
             tmpdir_path = Path(tmpdir)
             with patch("tasks.SCAN_DIR", tmpdir_path):
                 with pytest.raises(RuntimeError, match="failed to create output file"):
                     scan_checkov(mock_c)
 
-    @patch("tasks.c")
-    def test_checkov_fails_on_empty_output(self, mock_c):
+    def test_checkov_fails_on_empty_output(self):
         """Checkov task fails if output is empty."""
         from tasks import scan_checkov
 
+        mock_c = MagicMock(spec=Context)
         with tempfile.TemporaryDirectory() as tmpdir:
             tmpdir_path = Path(tmpdir)
             output_file = tmpdir_path / "checkov.json"
@@ -201,11 +202,11 @@ class TestCheckovScanner:
                 with pytest.raises(RuntimeError, match="empty output"):
                     scan_checkov(mock_c)
 
-    @patch("tasks.c")
-    def test_checkov_fails_on_invalid_json(self, mock_c):
+    def test_checkov_fails_on_invalid_json(self):
         """Checkov task fails if output is not valid JSON."""
         from tasks import scan_checkov
 
+        mock_c = MagicMock(spec=Context)
         with tempfile.TemporaryDirectory() as tmpdir:
             tmpdir_path = Path(tmpdir)
             output_file = tmpdir_path / "checkov.json"
@@ -227,7 +228,7 @@ class TestScanAllTask:
         """scan task succeeds when all three scanners pass."""
         from tasks import scan
 
-        mock_c = MagicMock()
+        mock_c = MagicMock(spec=Context)
 
         scan(mock_c)
         mock_bandit.assert_called_once()
@@ -241,7 +242,7 @@ class TestScanAllTask:
         """scan task fails if Bandit scanner fails."""
         from tasks import scan
 
-        mock_c = MagicMock()
+        mock_c = MagicMock(spec=Context)
         mock_bandit.side_effect = RuntimeError("Bandit output empty")
 
         with pytest.raises(RuntimeError, match="1 scanner\\(s\\) failed"):
@@ -254,7 +255,7 @@ class TestScanAllTask:
         """scan task fails if multiple scanners fail."""
         from tasks import scan
 
-        mock_c = MagicMock()
+        mock_c = MagicMock(spec=Context)
         mock_bandit.side_effect = RuntimeError("Bandit output empty")
         mock_truffleHog.side_effect = RuntimeError("TruffleHog output empty")
 
@@ -268,7 +269,7 @@ class TestScanAllTask:
         """scan task continues running remaining scanners even if one fails."""
         from tasks import scan
 
-        mock_c = MagicMock()
+        mock_c = MagicMock(spec=Context)
         mock_bandit.side_effect = RuntimeError("Bandit failed")
 
         with pytest.raises(RuntimeError):

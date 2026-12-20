@@ -1,13 +1,14 @@
 from __future__ import annotations
+
 """
 RSI Mean Reversion strategy.
   Buy  when RSI(14) crosses below oversold threshold (default 30).
   Sell when RSI(14) crosses above overbought threshold (default 70).
 """
 
-import pandas as pd
-
 import logging
+
+import pandas as pd
 
 from strategy.base import Signal, Strategy
 
@@ -61,7 +62,6 @@ class RSIMeanReversion(Strategy):
                 continue
 
             current_rsi = float(rsi_series.dropna().iloc[-1])
-            prev_rsi = float(rsi_series.dropna().iloc[-2])
             quote = quotes.get(symbol, {})
             price = float(quote.get("last_trade_price") or 0)
 

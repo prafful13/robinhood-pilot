@@ -806,7 +806,7 @@ else:
                 _note = f"Near upper band (%B {_bb_v:.0f}%) — potential sell approaching."
                 _ctype = "watch"
             else:
-                _note = f"Within bands. No signal."
+                _note = "Within bands. No signal."
                 _ctype = "neutral"
             _body = f"**{_sym}** · {_rsi_txt} · %B {_bb_v:.0f}%\n\n{_note}"
 

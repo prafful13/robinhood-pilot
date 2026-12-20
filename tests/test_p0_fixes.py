@@ -139,6 +139,7 @@ class TestTradePriceGuard:
             patch.object(main, "_place_order_with_retry", new=AsyncMock(
                 return_value={"data": {"order": {"id": "ord-1"}}}
             )),
+            patch.object(main, "_is_kill_switch_active", return_value=False),
         ):
             risk = MagicMock()
             risk.can_buy.return_value = (True, "")
@@ -165,6 +166,7 @@ class TestTradePriceGuard:
             patch.object(main, "_place_order_with_retry", new=AsyncMock(
                 return_value={"data": {"order": {"id": "ord-1"}}}
             )),
+            patch.object(main, "_is_kill_switch_active", return_value=False),
         ):
             risk = MagicMock()
             risk.can_buy.return_value = (True, "")
@@ -191,6 +193,7 @@ class TestTradePriceGuard:
             patch.object(main, "_place_order_with_retry", new=AsyncMock(
                 return_value={"data": {"order": {"id": "ord-1"}}}
             )),
+            patch.object(main, "_is_kill_switch_active", return_value=False),
         ):
             risk = MagicMock()
             risk.can_buy.return_value = (True, "")

@@ -188,7 +188,7 @@ def scan_bandit(c):
     SCAN_DIR.mkdir(parents=True, exist_ok=True)
     out_file = SCAN_DIR / "bandit.json"
     
-    result = c.run(
+    c.run(
         f"bandit -r {PROJECT} -f json -o {out_file} -v 2>&1",
         warn=True,
     )
@@ -201,8 +201,8 @@ def scan_bandit(c):
     
     try:
         data = json.loads(output)
-        metrics = data.get("metrics", {})
-        total_issues = sum(metrics.values()) if isinstance(metrics, dict) else 0
+        totals = data.get("metrics", {}).get("_totals", {})
+        total_issues = sum(v for v in totals.values() if isinstance(v, (int, float)))
         print(f"✓ Bandit scan complete: {total_issues} issues found")
         print(f"  Output: {out_file}")
     except json.JSONDecodeError as e:
@@ -219,7 +219,7 @@ def scan_trufflehog(c):
     SCAN_DIR.mkdir(parents=True, exist_ok=True)
     out_file = SCAN_DIR / "trufflehog.json"
     
-    result = c.run(
+    c.run(
         f"truffleHog filesystem {PROJECT} --json > {out_file} 2>&1",
         warn=True,
     )
@@ -246,7 +246,7 @@ def scan_checkov(c):
     SCAN_DIR.mkdir(parents=True, exist_ok=True)
     out_file = SCAN_DIR / "checkov.json"
     
-    result = c.run(
+    c.run(
         f"checkov -d {PROJECT} -o json --quiet > {out_file} 2>&1",
         warn=True,
     )
@@ -306,9 +306,9 @@ def scan(c):
         print(f"✗ {len(errors)} scanner(s) failed:\n")
         for err in errors:
             print(f"  • {err}")
-        raise RuntimeError(f"Security scan failed: {len(errors)} scanner(s) did not complete")
+        raise RuntimeError(f"Security scan failed: {len(errors)} scanner(s) failed")
     else:
-        print(f"✓ All security scanners completed successfully")
+        print("✓ All security scanners completed successfully")
         print(f"  Results: {SCAN_DIR}/")
 
 
@@ -369,6 +369,7 @@ def k8s_load_images(c):
 def k8s_psql(c):
     """Open a psql shell to Postgres (NodePort managed by k3s-dev)."""
     import json
+
     import keyring
     state_file = Path.home() / ".k3s-dev" / "state.json"
     if not state_file.exists():

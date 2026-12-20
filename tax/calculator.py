@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 """
 FIFO cost-basis tax calculator.
 Reads all trades from the local DB and returns:
@@ -9,7 +10,6 @@ Reads all trades from the local DB and returns:
 
 from collections import defaultdict, deque
 from dataclasses import dataclass, field
-from datetime import date
 
 from db.database import SessionLocal
 from db.models import Trade

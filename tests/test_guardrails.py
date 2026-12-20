@@ -1,17 +1,15 @@
 from __future__ import annotations
 
-import os
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
 from risk.guardrails import (
-    RiskLimits,
     _ABS_MAX_CONCENTRATION_PCT,
     _ABS_MAX_NOTIONAL_PER_ORDER,
     _ABS_MAX_ORDERS_PER_CYCLE,
+    RiskLimits,
 )
-
 
 # ---------------------------------------------------------------------------
 # RiskLimits unit tests
@@ -333,6 +331,8 @@ class TestKillSwitch:
     async def test_kill_switch_off_allows_orders(self):
         """When kill switch is off, the normal reconcile path runs."""
         import main
+
+        broker = self._make_broker()
 
         from db.models import DesiredPosition
         dp = MagicMock(spec=DesiredPosition)

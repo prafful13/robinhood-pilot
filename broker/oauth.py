@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 """
 OAuth 2.0 PKCE flow for Robinhood MCP authentication.
 

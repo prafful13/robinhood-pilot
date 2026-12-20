@@ -24,8 +24,8 @@ dev = [
     "diagrams~=0.25.1",
     "playwright~=1.60.0",
     "bandit~=1.7.5",
-    "truffleHog~=3.63.0",
     "checkov~=3.2.0",
+    "ruff~=0.17.8",
 ]
 
 test = [
@@ -48,3 +48,18 @@ asyncio_mode = "auto"
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.ruff.lint]
+ignore = [
+    "BLE001",
+    "C408",
+    "FURB162",
+    "PLW1510",
+    "RUF013",
+    "RUF059",
+    "S110",
+    "SIM117",
+    "TRY401",
+    "UP037",
+    "UP045",
+]

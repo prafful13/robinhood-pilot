@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 """
 Trading bot main loop.
   - Runs every 15 minutes during market hours (9:30–16:00 ET, Mon–Fri)
@@ -22,8 +23,14 @@ import yaml
 from broker.robinhood import RobinhoodClient
 from db.database import SessionLocal, init_db, init_runtime_config
 from db.models import (
-    BotControl, BotStatus, DesiredPosition, Position, PortfolioSnapshot,
-    RuntimeConfig, SymbolSnapshot, Trade,
+    BotControl,
+    BotStatus,
+    DesiredPosition,
+    PortfolioSnapshot,
+    Position,
+    RuntimeConfig,
+    SymbolSnapshot,
+    Trade,
 )
 from risk.guardrails import RiskLimits
 from risk.manager import RiskManager
@@ -244,9 +251,6 @@ async def _reconcile(
         log.info("  DRY-RUN mode: orders will be logged but NOT submitted")
 
     held = {p["symbol"]: p for p in positions if float(p.get("quantity", 0)) > 0}
-
-    if limits is not None:
-        limits.reset_cycle()
 
     with SessionLocal() as db:
         rows = db.query(DesiredPosition).filter(DesiredPosition.status == "pending").all()
@@ -484,6 +488,8 @@ async def run_cycle(
         log.info("  no new signals")
 
     _sync_desired_state(signals, positions, risk.max_trade_usd, now)
+    if limits is not None:
+        limits.reset_cycle()
     await _reconcile(
         broker, risk, account, positions, now,
         dry_run=dry_run,
